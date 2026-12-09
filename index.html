@@ -83,7 +83,8 @@ nav a:hover{color:var(--gold)}
 .cat-head h3{font-family:var(--head);font-size:28px;font-weight:800;line-height:1.2}
 .cat-head p{color:var(--mute);margin-top:6px}
 .cat-head b{color:var(--gold);font-family:var(--head)}
-.best-grid,.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:36px}
+.best-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px;margin-top:36px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:36px}
 .card{background:var(--ink-2);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:transform .25s,border-color .25s}
 .card:hover{transform:translateY(-4px);border-color:var(--gold-d)}
 .card img{width:100%;height:230px;object-fit:cover;object-position:center 35%}
@@ -173,7 +174,7 @@ footer{padding:48px 0 110px}
   .hero .wrap,.order .wrap{grid-template-columns:1fr}
   .art{max-width:380px;margin-inline:auto;order:-1}
   .art img.float{inset-inline-start:-4%}
-  .best-grid,.steps{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
   .cat-head{grid-template-columns:1fr}
   .perks .wrap{grid-template-columns:1fr 1fr}
   .perk:nth-child(3){border-inline-start:0}
@@ -445,11 +446,11 @@ footer{padding:48px 0 110px}
       : `<button class="add" data-a="inc" data-id="${i.id}" aria-label="أضف ${i.ar}">${ic("plus")}</button>`;
   }
 
-  const BEST = [["s5", "burger.jpg"], ["f4", "hero.jpg"], ["d5", "sides.jpg"]];
+  const BEST = [["s5","burger.jpg","center 35%"],["f4","hero.jpg","center 40%"],["d5","sides.jpg","center 60%"],["s3","burger.jpg","center 75%"],["f5","hero.jpg","center 85%"],["d4","sides.jpg","center 30%"]];
   function renderBest() {
-    $("#best").innerHTML = BEST.map(([id, img]) => {
+    $("#best").innerHTML = BEST.map(([id, img, pos]) => {
       const i = byId(id);
-      return `<article class="card"><img src="images/${img}" alt="${i.ar}" loading="lazy" decoding="async"><div class="b"><div><h3>${i.ar}</h3><small>${i.en}</small><div class="price" style="margin-top:6px">${i.p}<small style="display:inline">${CONFIG.currency}</small></div></div>${ctrl(i)}</div></article>`;
+      return `<article class="card"><img src="images/${img}" alt="${i.ar}" style="object-position:${pos}" loading="lazy" decoding="async"><div class="b"><div><h3>${i.ar}</h3><small>${i.en}</small><div class="price" style="margin-top:6px">${i.p}<small style="display:inline">${CONFIG.currency}</small></div></div>${ctrl(i)}</div></article>`;
     }).join("");
   }
 
